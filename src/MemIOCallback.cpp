@@ -36,6 +36,9 @@ std::size_t MemIOCallback::read(void *Buffer, std::size_t Size)
 {
   if (Buffer == nullptr || Size < 1)
     return 0;
+  // A seek may leave the cursor beyond the logical end of the buffer.
+  if (dataBufferPos >= dataBufferTotalSize)
+    return 0;
   //If the size is larger than than the amount left in the buffer
   if (Size + dataBufferPos < Size || // overflow, reading too much
       Size + dataBufferPos > dataBufferTotalSize) {
