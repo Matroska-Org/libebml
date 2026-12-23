@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.5)
+cmake_minimum_required(VERSION 3.28)
 
 project(ebml VERSION 1.4.7)
 
@@ -61,6 +61,7 @@ if(NOT utf8cpp_FOUND AND NOT LIBEBML_UTF8CPP_INCLUDE_DIR)
         GIT_PROGRESS TRUE
         DOWNLOAD_EXTRACT_TIMESTAMP ON
         OVERRIDE_FIND_PACKAGE
+        EXCLUDE_FROM_ALL
     )
     FetchContent_MakeAvailable(utf8cpp)
 endif()
