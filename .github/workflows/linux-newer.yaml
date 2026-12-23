@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        cxx: ['g++-15', 'clang++-22']
+        cxx: ['', 'clang++-22']
     env:
       CXX: ${{matrix.cxx}}
     steps:
