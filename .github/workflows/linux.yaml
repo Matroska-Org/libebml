@@ -125,3 +125,24 @@ jobs:
 
       - name: Run tests
         run: ctest --test-dir _build
+
+  Fetch:
+    runs-on: ubuntu-latest
+    env:
+      CMAKE_OPTIONS: -DFETCHCONTENT_QUIET=FALSE -DDEV_MODE=ON -DBUILD_TESTING=ON -G Ninja
+    steps:
+      - name: Get pushed code
+        uses: actions/checkout@v7
+
+      - name: Configure
+        run: cmake -S . -B _build ${{ env.CMAKE_OPTIONS }} -DCMAKE_INSTALL_PREFIX:STRING=${GITHUB_WORKSPACE}/_built
+
+      - name: Build
+        run: cmake --build _build --parallel
+
+      - name: Test installation
+        run: cmake --install _build --prefix ${GITHUB_WORKSPACE}/_built
+
+      - name: Run tests
+        run: ctest --test-dir _build
+
