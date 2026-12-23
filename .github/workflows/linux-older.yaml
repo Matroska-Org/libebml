@@ -1,4 +1,4 @@
-name: "Linux Latest Build"
+name: "Linux Older Compilers"
 on:
   push:
     branches: [ v1.x ]
@@ -8,10 +8,10 @@ on:
 jobs:
   build_libebml:
     name: libebml for Linux ${{ matrix.cxx }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
-        cxx: ['g++-14', 'clang++-18']
+        cxx: ['g++-13', 'clang++-18']
     env:
       CXX: ${{matrix.cxx}}
     steps:
