@@ -1,6 +1,8 @@
 [![Linux](https://github.com/Matroska-Org/libebml/actions/workflows/linux.yaml/badge.svg)](https://github.com/Matroska-Org/libebml/actions/workflows/linux.yaml)
 [![Windows](https://github.com/Matroska-Org/libebml/actions/workflows/windows.yaml/badge.svg)](https://github.com/Matroska-Org/libebml/actions/workflows/windows.yaml)
 [![macOS](https://github.com/Matroska-Org/libebml/actions/workflows/macos.yaml/badge.svg)](https://github.com/Matroska-Org/libebml/actions/workflows/macos.yaml)
+[![Older Linux](https://github.com/Matroska-Org/libebml/actions/workflows/linux-older.yaml/badge.svg)](https://github.com/Matroska-Org/libebml/actions/workflows/linux-older.yaml)
+[![Newer Linux](https://github.com/Matroska-Org/libebml/actions/workflows/linux-newer.yaml/badge.svg)](https://github.com/Matroska-Org/libebml/actions/workflows/linux-newer.yaml)
 
 # libebml
 a C++ library to parse EBML files
