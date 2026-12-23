@@ -66,7 +66,7 @@ jobs:
         run: ctest --test-dir _build
 
   Alpine:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
         platform: ['armhf']
