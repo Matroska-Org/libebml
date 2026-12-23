@@ -59,7 +59,7 @@ if(NOT utf8cpp_FOUND AND NOT LIBEBML_UTF8CPP_INCLUDE_DIR)
   FetchContent_Declare(
         utf8cpp
         GIT_REPOSITORY https://github.com/nemtrif/utfcpp.git
-        GIT_TAG v3.2.5
+        GIT_TAG v5.0.1
         GIT_PROGRESS TRUE
         DOWNLOAD_EXTRACT_TIMESTAMP ON
         OVERRIDE_FIND_PACKAGE
