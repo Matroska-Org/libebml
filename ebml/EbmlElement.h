@@ -782,7 +782,7 @@ class EBML_DLL_API EbmlElementDefaultSameStorage : public EbmlElementDefault<T> 
 
 
 template<typename T, typename S>
-class EBML_DLL_API EbmlElementDefaultStorage : public EbmlElementDefault<T> {
+class /*EBML_DLL_API*/ EbmlElementDefaultStorage : public EbmlElementDefault<T> {
   public:
     using EbmlElementDefault<T>::EbmlElementDefault;
     using EbmlElementDefault<T>::operator const EbmlId &;
