@@ -8,7 +8,7 @@ on:
 jobs:
   build_libebml:
     name: libebml for Newer Linux ${{ matrix.cxx }}
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-latest
     strategy:
       matrix:
         cxx: ['g++-15', 'clang++-22']
