@@ -3,7 +3,7 @@
 include(${CMAKE_CURRENT_LIST_DIR}/EBMLTargets.cmake)
 
 include(CMakeFindDependencyMacro)
-if(NOT @BUILD_SHARED_LIBS@)
+if(@utf8cpp_FOUND@)
     find_dependency(utf8cpp REQUIRED)
 endif()
 
