@@ -8,7 +8,7 @@ using namespace libebml;
 
 static constexpr EbmlDocVersion AllVersions{"test_macros"};
 
-DECLARE_EBML_STRING_DEF(StringWithDefault)
+DECLARE_xxx_STRING_DEF(StringWithDefault,)
     EBML_CONCRETE_CLASS(StringWithDefault)
 };
 DEFINE_EBML_STRING_DEF(StringWithDefault, 0x4321, EbmlHead, "StringWithDefault", "Default Value", AllVersions)
@@ -28,7 +28,7 @@ DECLARE_xxx_UNISTRING(UniStringWithoutDefault,)
 };
 DEFINE_xxx_UNISTRING(UniStringWithoutDefault, 0x4123, EbmlHead, "UniStringWithoutDefault", AllVersions, GetEbmlGlobal_Context)
 
-DECLARE_EBML_UINTEGER_DEF(UIntWithDefault)
+DECLARE_xxx_UINTEGER_DEF(UIntWithDefault,)
     EBML_CONCRETE_CLASS(UIntWithDefault)
 };
 DEFINE_EBML_UINTEGER_DEF(UIntWithDefault, 0x354321, EbmlHead, "UIntWithDefault", 42, AllVersions)
