@@ -372,7 +372,7 @@ class EBML_DLL_API EbmlCallbacks {
 };
 
 template<typename T>
-class EBML_DLL_API EbmlCallbacksDefault : public EbmlCallbacks {
+class /*EBML_DLL_API*/ EbmlCallbacksDefault : public EbmlCallbacks {
   public:
     constexpr EbmlCallbacksDefault(EbmlElement & (*Creator)(), const EbmlId & aGlobalId, const char * aDebugName, const EbmlSemanticContext & aContext,
                                    const EbmlDocVersion & aVersion, bool aHasDefault = false)
@@ -382,7 +382,7 @@ class EBML_DLL_API EbmlCallbacksDefault : public EbmlCallbacks {
 };
 
 template<typename T>
-class EBML_DLL_API EbmlCallbacksWithDefault : public EbmlCallbacksDefault<T> {
+class /*EBML_DLL_API*/ EbmlCallbacksWithDefault : public EbmlCallbacksDefault<T> {
   public:
     constexpr EbmlCallbacksWithDefault(EbmlElement & (*Creator)(), const EbmlId & aGlobalId, const T &def, const char * aDebugName, const EbmlSemanticContext & aContext,
                                        const EbmlDocVersion & aVersion)
@@ -730,7 +730,7 @@ class EBML_DLL_API EbmlElement {
  * \brief EbmlElement class that may contain default values
  */
 template<typename T>
-class EBML_DLL_API EbmlElementDefault : public EbmlElement {
+class /*EBML_DLL_API*/ EbmlElementDefault : public EbmlElement {
   public:
     explicit EbmlElementDefault(const libebml::EbmlCallbacksDefault<T> &classInfo, std::uint64_t aDefaultSize)
       :EbmlElement(classInfo, aDefaultSize, false)
@@ -751,7 +751,7 @@ class EBML_DLL_API EbmlElementDefault : public EbmlElement {
 
 
 template<typename T>
-class EBML_DLL_API EbmlElementDefaultSameStorage : public EbmlElementDefault<T> {
+class /*EBML_DLL_API*/ EbmlElementDefaultSameStorage : public EbmlElementDefault<T> {
   public:
     using EbmlElementDefault<T>::EbmlElementDefault;
     using EbmlElementDefault<T>::operator const EbmlId &;
