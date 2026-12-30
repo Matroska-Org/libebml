@@ -29,7 +29,7 @@ static constexpr EbmlDocVersion AllEbmlVersions{"ebml"};
 
 DEFINE_EBML_CLASS_ORPHAN(EbmlCrc32, 0xBF, "EBMLCrc32", AllEbmlVersions)
 
-static constexpr std::array<std::uint32_t, 256> s_tab {
+static constexpr std::array<std::uint32_t, 256> s_tab {{
 #ifdef WORDS_BIGENDIAN
   0x00000000L, 0x96300777L, 0x2c610eeeL, 0xba510999L, 0x19c46d07L,
   0x8ff46a70L, 0x35a563e9L, 0xa395649eL, 0x3288db0eL, 0xa4b8dc79L,
@@ -137,7 +137,7 @@ static constexpr std::array<std::uint32_t, 256> s_tab {
   0x5d681b02L, 0x2a6f2b94L, 0xb40bbe37L, 0xc30c8ea1L, 0x5a05df1bL,
   0x2d02ef8dL
 #endif
-};
+}};
 
 EbmlCrc32::EbmlCrc32()
   : EbmlBinary(EbmlCrc32::ClassInfos)
