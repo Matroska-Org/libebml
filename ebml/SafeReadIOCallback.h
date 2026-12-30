@@ -16,7 +16,7 @@
 
 namespace libebml {
 
-class EBML_DLL_API SafeReadIOCallback : public std::exception {
+class EBML_DLL_API SafeReadIOCallback {
 public:
   class EBML_DLL_API EndOfStreamX : public std::exception {
   public:
@@ -32,7 +32,7 @@ public:
   SafeReadIOCallback(std::unique_ptr<IOCallback> IO);
   SafeReadIOCallback(void const *Mem, std::size_t Size);
   explicit SafeReadIOCallback(EbmlBinary const &Binary);
-  ~SafeReadIOCallback() override = default;
+  ~SafeReadIOCallback() = default;
   SafeReadIOCallback(const SafeReadIOCallback&) = delete;
   SafeReadIOCallback& operator=(const SafeReadIOCallback&) = delete;
 
