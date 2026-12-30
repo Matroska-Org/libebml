@@ -296,6 +296,8 @@ class EBML_DLL_API EbmlDocVersion {
       , ns(name_space)
     {}
 
+    EbmlDocVersion & operator=(const EbmlDocVersion &) = delete;
+
     // the element with this EbmlDocVersion should never be used if this methods return true
     bool IsAlwaysDeprecated() const {
       return minver == ANY_VERSION;
@@ -350,6 +352,8 @@ class EBML_DLL_API EbmlCallbacks {
       ,Context(aContext)
     {
     }
+
+    EbmlCallbacks & operator=(const EbmlCallbacks &) = delete;
 
         inline constexpr const EbmlId & ClassId() const { return GlobalId; }
         inline constexpr const EbmlSemanticContext & GetContext() const { return Context; }
@@ -426,6 +430,8 @@ class EBML_DLL_API EbmlSemantic {
     constexpr EbmlSemantic(bool aMandatory, bool aUnique, const EbmlCallbacks & aCallbacks)
       :Mandatory(aMandatory), Unique(aUnique), Callbacks(aCallbacks) {}
 
+    EbmlSemantic & operator=(const EbmlSemantic &) = delete;
+
         inline constexpr bool IsMandatory() const { return Mandatory; }
         inline constexpr bool IsUnique() const { return Unique; }
         inline constexpr EbmlCallbacks const &GetCallbacks() const { return Callbacks; }
@@ -469,6 +475,8 @@ class EBML_DLL_API EbmlSemanticContext {
         (UpTable != aElt.UpTable) || (GetGlobalContext != aElt.GetGlobalContext) ||
         (MasterElt != aElt.MasterElt));
     }
+
+    EbmlSemanticContext & operator=(const EbmlSemanticContext &) = delete;
 
         inline constexpr std::size_t GetSize() const { return Size; }
         inline constexpr const EbmlCallbacks* GetMaster() const { return MasterElt; }
@@ -519,6 +527,8 @@ class EBML_DLL_API EbmlSemanticContextMaster : public EbmlSemanticContext {
       return false;
     }
 
+    EbmlSemanticContextMaster & operator=(const EbmlSemanticContextMaster &) = delete;
+
     inline constexpr const EbmlSemantic & GetSemantic(std::size_t i) const
     {
       if (i<GetSize())
@@ -544,6 +554,8 @@ class EBML_DLL_API EbmlCallbacksMaster : public EbmlCallbacks {
       :EbmlCallbacks(Creator, aGlobalId, aCanInfinite, false, aDebugName, aContext, aVersion)
     {
     }
+
+    EbmlCallbacksMaster & operator=(const EbmlCallbacksMaster &) = delete;
 
     inline constexpr const EbmlSemanticContextMaster & GetContextMaster() const {
       return static_cast<const EbmlSemanticContextMaster &>(GetContext());
