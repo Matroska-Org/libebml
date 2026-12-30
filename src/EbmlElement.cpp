@@ -374,7 +374,7 @@ EbmlElement * EbmlElement::SkipData(EbmlStream & DataStream, const EbmlSemanticC
       }
 
       if (Result != nullptr) {
-        unsigned int EltIndex = EBML_CTX_SIZE(Context);
+        std::size_t EltIndex = EBML_CTX_SIZE(Context);
         // data known in this Master's context
         if (EBML_CTX_SIZE(Context))
         {
@@ -419,7 +419,7 @@ EbmlElement *EbmlElement::CreateElementUsingContext(const EbmlId & aID, const Eb
   if (EBML_CTX_SIZE(Context))
   {
     const auto & MasterContext = static_cast<const EbmlSemanticContextMaster &>(Context);
-    for (unsigned int ContextIndex = 0; ContextIndex < EBML_CTX_SIZE(MasterContext); ContextIndex++) {
+    for (std::size_t ContextIndex = 0; ContextIndex < EBML_CTX_SIZE(MasterContext); ContextIndex++) {
       if (aID == EBML_CTX_IDX_ID(MasterContext,ContextIndex)) {
         if (AsInfiniteSize && !EBML_CTX_IDX_INFO(MasterContext,ContextIndex).CanHaveInfiniteSize())
           return nullptr;
