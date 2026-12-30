@@ -30,7 +30,7 @@ MemReadIOCallback::MemReadIOCallback(MemReadIOCallback const &Mem) {
 void
 MemReadIOCallback::Init(void const *Ptr,
                         std::size_t Size) {
-  mStart = reinterpret_cast<std::uint8_t const *>(Ptr);
+  mStart = static_cast<std::uint8_t const *>(Ptr);
   mEnd   = mStart + Size;
   mPtr   = mStart;
 }
