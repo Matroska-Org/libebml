@@ -25,7 +25,7 @@ class EBML_DLL_API EbmlFloat : public EbmlElementDefaultSameStorage<double> {
 
     EbmlFloat(const EbmlCallbacksDefault<double> &, Precision prec = FLOAT_32);
 
-    static inline bool ValidateSize(std::uint64_t size)
+    static inline bool SizeIsValid(std::uint64_t size)
     {
       return (size == 4 || size == 8);
     }

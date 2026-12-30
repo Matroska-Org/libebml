@@ -94,43 +94,43 @@ class EbmlElement;
     x::x() : BaseClass(x::ClassInfos) {}
 
 #define DEFINE_xxx_UINTEGER(x,id,parent,name,versions,global) \
-    DEFINE_xxx_CLASS_BASE_NODEFAULT(x,EbmlUInteger,id,parent,name,global,std::uint64_t, libebml::EbmlUInteger::ValidateSize, versions)
+    DEFINE_xxx_CLASS_BASE_NODEFAULT(x,EbmlUInteger,id,parent,name,global,std::uint64_t, libebml::EbmlUInteger::SizeIsValid, versions)
 
 #define DEFINE_xxx_SINTEGER(x,id,parent,name,versions,global) \
-    DEFINE_xxx_CLASS_BASE_NODEFAULT(x,EbmlSInteger,id,parent,name,global,std::int64_t, libebml::EbmlSInteger::ValidateSize, versions)
+    DEFINE_xxx_CLASS_BASE_NODEFAULT(x,EbmlSInteger,id,parent,name,global,std::int64_t, libebml::EbmlSInteger::SizeIsValid, versions)
 
 #define DEFINE_xxx_STRING(x,id,parent,name,versions,global) \
-    DEFINE_xxx_CLASS_BASE_NODEFAULT(x,EbmlString,id,parent,name,global,const char *, libebml::EbmlString::ValidateSize, versions)
+    DEFINE_xxx_CLASS_BASE_NODEFAULT(x,EbmlString,id,parent,name,global,const char *, libebml::EbmlString::SizeIsValid, versions)
 
 #define DEFINE_xxx_UNISTRING(x,id,parent,name,versions,global) \
-    DEFINE_xxx_CLASS_BASE_NODEFAULT(x,EbmlUnicodeString,id,parent,name,global, const wchar_t *, libebml::EbmlUnicodeString::ValidateSize, versions)
+    DEFINE_xxx_CLASS_BASE_NODEFAULT(x,EbmlUnicodeString,id,parent,name,global, const wchar_t *, libebml::EbmlUnicodeString::SizeIsValid, versions)
 
 #define DEFINE_xxx_FLOAT(x,id,parent,name,versions,global) \
-    DEFINE_xxx_CLASS_BASE_NODEFAULT(x,EbmlFloat,id,parent,name,global,double, libebml::EbmlFloat::ValidateSize, versions)
+    DEFINE_xxx_CLASS_BASE_NODEFAULT(x,EbmlFloat,id,parent,name,global,double, libebml::EbmlFloat::SizeIsValid, versions)
 
 #define DEFINE_xxx_DATE(x,id,parent,name,versions,global) \
-    DEFINE_xxx_CLASS_BASE_NODEFAULT(x,EbmlDate,id,parent,name,global,std::int64_t, libebml::EbmlDate::ValidateSize, versions)
+    DEFINE_xxx_CLASS_BASE_NODEFAULT(x,EbmlDate,id,parent,name,global,std::int64_t, libebml::EbmlDate::SizeIsValid, versions)
 
 #define DEFINE_xxx_BINARY(x,id,parent,name,valid,versions,global) \
     DEFINE_xxx_CLASS_BASE(x,EbmlBinary,id,parent,name,valid,versions,global)
 
 #define DEFINE_xxx_UINTEGER_DEF(x,id,parent,name,versions,global,defval) \
-    DEFINE_xxx_CLASS_BASE_DEFAULT(x,EbmlUInteger,id,parent,name,global,std::uint64_t,defval, libebml::EbmlUInteger::ValidateSize, versions)
+    DEFINE_xxx_CLASS_BASE_DEFAULT(x,EbmlUInteger,id,parent,name,global,std::uint64_t,defval, libebml::EbmlUInteger::SizeIsValid, versions)
 
 #define DEFINE_xxx_SINTEGER_DEF(x,id,parent,name,versions,global,defval) \
-    DEFINE_xxx_CLASS_BASE_DEFAULT(x,EbmlSInteger,id,parent,name,global,std::int64_t,defval, libebml::EbmlSInteger::ValidateSize, versions)
+    DEFINE_xxx_CLASS_BASE_DEFAULT(x,EbmlSInteger,id,parent,name,global,std::int64_t,defval, libebml::EbmlSInteger::SizeIsValid, versions)
 
 #define DEFINE_xxx_STRING_DEF(x,id,parent,name,versions,global,defval) \
-    DEFINE_xxx_CLASS_BASE_DEFAULT(x,EbmlString,id,parent,name,global,const char *,defval, libebml::EbmlString::ValidateSize, versions)
+    DEFINE_xxx_CLASS_BASE_DEFAULT(x,EbmlString,id,parent,name,global,const char *,defval, libebml::EbmlString::SizeIsValid, versions)
 
 #define DEFINE_xxx_UNISTRING_DEF(x,id,parent,name,versions,global,defval) \
-    DEFINE_xxx_CLASS_BASE_DEFAULT(x,EbmlUnicodeString,id,parent,name,global,const wchar_t*,defval, libebml::EbmlUnicodeString::ValidateSize, versions)
+    DEFINE_xxx_CLASS_BASE_DEFAULT(x,EbmlUnicodeString,id,parent,name,global,const wchar_t*,defval, libebml::EbmlUnicodeString::SizeIsValid, versions)
 
 #define DEFINE_xxx_FLOAT_DEF(x,id,parent,name,versions,global,defval) \
-    DEFINE_xxx_CLASS_BASE_DEFAULT(x,EbmlFloat,id,parent,name,global,double,defval, libebml::EbmlFloat::ValidateSize, versions)
+    DEFINE_xxx_CLASS_BASE_DEFAULT(x,EbmlFloat,id,parent,name,global,double,defval, libebml::EbmlFloat::SizeIsValid, versions)
 
 #define DEFINE_xxx_DATE_DEF(x,id,parent,name,versions,global,defval) \
-    DEFINE_xxx_CLASS_BASE_DEFAULT(x,EbmlDate,id,parent,name,versions,global,defval, libebml::EbmlDate::ValidateSize, versions)
+    DEFINE_xxx_CLASS_BASE_DEFAULT(x,EbmlDate,id,parent,name,versions,global,defval, libebml::EbmlDate::SizeIsValid, versions)
 
 // define a class with no parent class (can be used globally)
 #define DEFINE_xxx_CLASS_ORPHAN(x,id,name,valid,versions,global) \
@@ -202,7 +202,7 @@ class DllApi x : public BaseClass { \
 
 #define DECLARE_xxx_BINARY_LENGTH(x,len,DllApi)    \
   DECLARE_xxx_BASE(x, DllApi, libebml::EbmlBinary) \
-  static inline bool ValidateSize(std::uint64_t size) {return size == len;}
+  static inline bool SizeIsValid(std::uint64_t size) {return size == len;}
 
 #define DECLARE_xxx_UINTEGER(x,DllApi)  \
   DECLARE_xxx_BASE_NODEFAULT(x, DllApi, libebml::EbmlUInteger, std::uint64_t)

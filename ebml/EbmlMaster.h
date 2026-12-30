@@ -33,7 +33,7 @@ class EBML_DLL_API EbmlMaster : public EbmlElement {
     explicit EbmlMaster(const EbmlCallbacksMaster &, bool bSizeIsKnown = true);
     EbmlMaster(const EbmlMaster & ElementToClone);
     EbmlMaster& operator=(const EbmlMaster&) = delete;
-    static inline bool ValidateSize(std::uint64_t /*size*/) {return true;}
+    static inline bool SizeIsValid(std::uint64_t /*size*/) {return true;}
     /*!
       \warning be carefull to clear the memory allocated in the ElementList elsewhere
     */
@@ -158,7 +158,7 @@ class EBML_DLL_API EbmlCallbacksMaster : public EbmlCallbacks {
     constexpr EbmlCallbacksMaster(EbmlElement & (*Creator)(), const EbmlId & aGlobalId, bool aCanInfinite,
                                   const char * aDebugName, const EbmlSemanticContextMaster & aContext,
                                   const EbmlDocVersion & aVersion)
-      :EbmlCallbacks(Creator, aGlobalId, aCanInfinite, false, aDebugName, aContext, aVersion, libebml::EbmlMaster::ValidateSize)
+      :EbmlCallbacks(Creator, aGlobalId, aCanInfinite, false, aDebugName, aContext, aVersion, libebml::EbmlMaster::SizeIsValid)
     {
     }
 
