@@ -6,7 +6,7 @@
 using namespace libebml;
 
 constexpr char emoji_8[] = "\xF0\x9F\x98\x80";
-constexpr char emoji_u8[] = u8"\xF0\x9F\x98\x80";
+constexpr char emoji_u8[] = u8"\u00F0\u009F\u0098\u0080";
 constexpr wchar_t emoji_w[] = L"\U0001f600";
 
 int main(void)
