@@ -18,6 +18,12 @@ namespace libebml {
 #define EBML_ID_VALUE(id)  (id).GetValue()
 #define EBML_ID_LENGTH(id) (id).GetLength()
 
+#ifdef _MSC_VER
+#pragma warning(push)
+#pragma warning(disable: 4820) // 4 bytes padding after uint32_t Value
+#endif
+
+
 /*!
   \class EbmlId
 */
@@ -79,6 +85,10 @@ class EBML_DLL_API EbmlId {
       return 4;
     }
 };
+
+#ifdef _MSC_VER
+#pragma warning(pop)
+#endif
 
 } // namespace libebml
 
