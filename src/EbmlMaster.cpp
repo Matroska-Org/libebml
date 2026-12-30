@@ -26,8 +26,8 @@ EbmlMaster::EbmlMaster(const EbmlCallbacksMaster & classInfo, bool bSizeIsknown)
 
 EbmlMaster::EbmlMaster(const EbmlMaster & ElementToClone)
  :EbmlElement(ElementToClone)
- ,bChecksumUsed(ElementToClone.bChecksumUsed)
  ,Checksum(ElementToClone.Checksum)
+ ,bChecksumUsed(ElementToClone.bChecksumUsed)
 {
   SetSizeInfinite(!IsFiniteSize());
   ElementList.reserve(ElementToClone.ListSize());
@@ -156,7 +156,7 @@ bool EbmlMaster::ProcessMandatory()
 {
   const auto & MasterContext = ContextMaster();
 
-  for (unsigned int EltIdx = 0; EltIdx < EBML_CTX_SIZE(MasterContext); EltIdx++) {
+  for (std::size_t EltIdx = 0; EltIdx < EBML_CTX_SIZE(MasterContext); EltIdx++) {
     if (EBML_CTX_IDX(MasterContext,EltIdx).IsMandatory() && EBML_CTX_IDX(MasterContext,EltIdx).IsUnique()) {
 //      assert(EBML_CTX_IDX(MasterContext,EltIdx).Create != NULL);
       if (PushElement(EBML_SEM_CREATE(EBML_CTX_IDX(MasterContext,EltIdx))))
@@ -182,7 +182,7 @@ bool EbmlMaster::CheckMandatory() const
 {
   const auto & MasterContext = ContextMaster();
 
-  for (unsigned int EltIdx = 0; EltIdx < EBML_CTX_SIZE(MasterContext); EltIdx++) {
+  for (std::size_t EltIdx = 0; EltIdx < EBML_CTX_SIZE(MasterContext); EltIdx++) {
     if (EBML_CTX_IDX(MasterContext,EltIdx).IsMandatory()) {
       const auto & semcb = EBML_CTX_IDX_INFO(MasterContext,EltIdx);
       if (FindFirstElt(semcb) == nullptr) {

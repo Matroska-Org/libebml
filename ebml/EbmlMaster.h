@@ -9,6 +9,7 @@
 #define LIBEBML_MASTER_H
 
 #include <vector>
+#include <limits>
 
 #include "EbmlElement.h"
 #include "EbmlCrc32.h"
@@ -50,7 +51,7 @@ class EBML_DLL_API EbmlMaster : public EbmlElement {
     std::uint64_t GetSize() const override {
       if (IsFiniteSize())
         return EbmlElement::GetSize();
-      return (0-1);
+      return std::numeric_limits<std::uint64_t>::max();
     }
 
     /*!
@@ -141,8 +142,8 @@ class EBML_DLL_API EbmlMaster : public EbmlElement {
     private:
     std::vector<EbmlElement *> ElementList;
 
-    bool      bChecksumUsed = bChecksumUsedByDefault;
     EbmlCrc32 Checksum;
+    bool      bChecksumUsed = bChecksumUsedByDefault;
 
   private:
     /*!

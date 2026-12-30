@@ -296,6 +296,8 @@ class EBML_DLL_API EbmlDocVersion {
       , ns(name_space)
     {}
 
+    EbmlDocVersion & operator=(const EbmlDocVersion &) = delete;
+
     // the element with this EbmlDocVersion should never be used if this methods return true
     bool IsAlwaysDeprecated() const {
       return minver == ANY_VERSION;
@@ -343,13 +345,15 @@ class EBML_DLL_API EbmlCallbacks {
                             const EbmlDocVersion & aVersion)
       :Create(Creator)
       ,GlobalId(aGlobalId)
-      ,CanInfinite(aCanInfinite)
-      ,hasDefault(aHasDefault)
       ,Version(aVersion)
       ,DebugName(aDebugName)
       ,Context(aContext)
+      ,CanInfinite(aCanInfinite)
+      ,hasDefault(aHasDefault)
     {
     }
+
+    EbmlCallbacks & operator=(const EbmlCallbacks &) = delete;
 
         inline constexpr const EbmlId & ClassId() const { return GlobalId; }
         inline constexpr const EbmlSemanticContext & GetContext() const { return Context; }
@@ -364,11 +368,11 @@ class EBML_DLL_API EbmlCallbacks {
     private:
     const CreateOperator Create;
     const EbmlId & GlobalId;
-    const bool CanInfinite;
-    const bool hasDefault;
     const EbmlDocVersion &Version;
     const char * DebugName;
     const EbmlSemanticContext & Context;
+    const bool CanInfinite;
+    const bool hasDefault;
 };
 
 template<typename T>
@@ -424,16 +428,18 @@ static inline constexpr const EbmlSemanticContext & tEBML_INFO_CONTEXT(const Ebm
 class EBML_DLL_API EbmlSemantic {
   public:
     constexpr EbmlSemantic(bool aMandatory, bool aUnique, const EbmlCallbacks & aCallbacks)
-      :Mandatory(aMandatory), Unique(aUnique), Callbacks(aCallbacks) {}
+      :Callbacks(aCallbacks), Mandatory(aMandatory), Unique(aUnique) {}
+
+    EbmlSemantic & operator=(const EbmlSemantic &) = delete;
 
         inline constexpr bool IsMandatory() const { return Mandatory; }
         inline constexpr bool IsUnique() const { return Unique; }
         inline constexpr EbmlCallbacks const &GetCallbacks() const { return Callbacks; }
 
     private:
+    const EbmlCallbacks & Callbacks;
     const bool Mandatory; ///< whether the element is mandatory in the context or not
     const bool Unique;
-    const EbmlCallbacks & Callbacks;
 };
 
 static inline constexpr const EbmlCallbacks & tEBML_SEM_SPECS(const EbmlSemantic & s)
@@ -469,6 +475,8 @@ class EBML_DLL_API EbmlSemanticContext {
         (UpTable != aElt.UpTable) || (GetGlobalContext != aElt.GetGlobalContext) ||
         (MasterElt != aElt.MasterElt));
     }
+
+    EbmlSemanticContext & operator=(const EbmlSemanticContext &) = delete;
 
         inline constexpr std::size_t GetSize() const { return Size; }
         inline constexpr const EbmlCallbacks* GetMaster() const { return MasterElt; }
@@ -519,6 +527,8 @@ class EBML_DLL_API EbmlSemanticContextMaster : public EbmlSemanticContext {
       return false;
     }
 
+    EbmlSemanticContextMaster & operator=(const EbmlSemanticContextMaster &) = delete;
+
     inline constexpr const EbmlSemantic & GetSemantic(std::size_t i) const
     {
       if (i<GetSize())
@@ -544,6 +554,8 @@ class EBML_DLL_API EbmlCallbacksMaster : public EbmlCallbacks {
       :EbmlCallbacks(Creator, aGlobalId, aCanInfinite, false, aDebugName, aContext, aVersion)
     {
     }
+
+    EbmlCallbacksMaster & operator=(const EbmlCallbacksMaster &) = delete;
 
     inline constexpr const EbmlSemanticContextMaster & GetContextMaster() const {
       return static_cast<const EbmlSemanticContextMaster &>(GetContext());
@@ -718,10 +730,10 @@ class EBML_DLL_API EbmlElement {
 
     std::uint64_t Size;        ///< the size of the data to write
     std::uint64_t DefaultSize; ///< Minimum data size to fill on rendering (0 = optimal)
-    unsigned int SizeLength{0}; /// the minimum size on which the size will be written (0 = optimal)
-    bool bSizeIsFinite{true};
     std::uint64_t ElementPosition{0};
     std::uint64_t SizePosition{0};
+    unsigned int SizeLength{0}; /// the minimum size on which the size will be written (0 = optimal)
+    bool bSizeIsFinite{true};
     bool bValueIsSet;
 };
 

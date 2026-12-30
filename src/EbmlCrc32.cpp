@@ -29,7 +29,7 @@ static constexpr EbmlDocVersion AllEbmlVersions{"ebml"};
 
 DEFINE_EBML_CLASS_ORPHAN(EbmlCrc32, 0xBF, "EBMLCrc32", AllEbmlVersions)
 
-static constexpr std::array<std::uint32_t, 256> s_tab {
+static constexpr std::array<std::uint32_t, 256> s_tab {{
 #ifdef WORDS_BIGENDIAN
   0x00000000L, 0x96300777L, 0x2c610eeeL, 0xba510999L, 0x19c46d07L,
   0x8ff46a70L, 0x35a563e9L, 0xa395649eL, 0x3288db0eL, 0xa4b8dc79L,
@@ -137,7 +137,7 @@ static constexpr std::array<std::uint32_t, 256> s_tab {
   0x5d681b02L, 0x2a6f2b94L, 0xb40bbe37L, 0xc30c8ea1L, 0x5a05df1bL,
   0x2d02ef8dL
 #endif
-};
+}};
 
 EbmlCrc32::EbmlCrc32()
   : EbmlBinary(EbmlCrc32::ClassInfos)
@@ -218,10 +218,9 @@ bool EbmlCrc32::CheckCRC(std::uint32_t inputCRC, const binary *input, std::uint3
     crc = s_tab.at(CRC32_INDEX(crc) ^ *input++) ^ CRC32_SHIFTED(crc);
 
   while (length >= 4) {
-    auto buf = reinterpret_cast<const std::uint8_t *>(input);
     std::uint32_t chunk{};
     for (int idx = 3; idx >= 0; --idx)
-      chunk = (chunk << 8) | buf[idx];
+      chunk = (chunk << 8) | input[idx];
     crc ^= chunk;
     crc = s_tab.at(CRC32_INDEX(crc)) ^ CRC32_SHIFTED(crc);
     crc = s_tab.at(CRC32_INDEX(crc)) ^ CRC32_SHIFTED(crc);
@@ -282,10 +281,9 @@ void EbmlCrc32::Update(const binary *input, std::uint32_t length)
     crc = s_tab.at(CRC32_INDEX(crc) ^ *input++) ^ CRC32_SHIFTED(crc);
 
   while (length >= 4) {
-    auto buf = reinterpret_cast<const std::uint8_t *>(input);
     std::uint32_t chunk{};
     for (int idx = 3; idx >= 0; --idx)
-      chunk = (chunk << 8) | buf[idx];
+      chunk = (chunk << 8) | input[idx];
     crc ^= chunk;
     crc = s_tab.at(CRC32_INDEX(crc)) ^ CRC32_SHIFTED(crc);
     crc = s_tab.at(CRC32_INDEX(crc)) ^ CRC32_SHIFTED(crc);
