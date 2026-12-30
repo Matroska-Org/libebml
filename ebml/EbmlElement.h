@@ -345,11 +345,11 @@ class EBML_DLL_API EbmlCallbacks {
                             const EbmlDocVersion & aVersion)
       :Create(Creator)
       ,GlobalId(aGlobalId)
-      ,CanInfinite(aCanInfinite)
-      ,hasDefault(aHasDefault)
       ,Version(aVersion)
       ,DebugName(aDebugName)
       ,Context(aContext)
+      ,CanInfinite(aCanInfinite)
+      ,hasDefault(aHasDefault)
     {
     }
 
@@ -368,11 +368,11 @@ class EBML_DLL_API EbmlCallbacks {
     private:
     const CreateOperator Create;
     const EbmlId & GlobalId;
-    const bool CanInfinite;
-    const bool hasDefault;
     const EbmlDocVersion &Version;
     const char * DebugName;
     const EbmlSemanticContext & Context;
+    const bool CanInfinite;
+    const bool hasDefault;
 };
 
 template<typename T>
@@ -428,7 +428,7 @@ static inline constexpr const EbmlSemanticContext & tEBML_INFO_CONTEXT(const Ebm
 class EBML_DLL_API EbmlSemantic {
   public:
     constexpr EbmlSemantic(bool aMandatory, bool aUnique, const EbmlCallbacks & aCallbacks)
-      :Mandatory(aMandatory), Unique(aUnique), Callbacks(aCallbacks) {}
+      :Callbacks(aCallbacks), Mandatory(aMandatory), Unique(aUnique) {}
 
     EbmlSemantic & operator=(const EbmlSemantic &) = delete;
 
@@ -437,9 +437,9 @@ class EBML_DLL_API EbmlSemantic {
         inline constexpr EbmlCallbacks const &GetCallbacks() const { return Callbacks; }
 
     private:
+    const EbmlCallbacks & Callbacks;
     const bool Mandatory; ///< whether the element is mandatory in the context or not
     const bool Unique;
-    const EbmlCallbacks & Callbacks;
 };
 
 static inline constexpr const EbmlCallbacks & tEBML_SEM_SPECS(const EbmlSemantic & s)
@@ -730,10 +730,10 @@ class EBML_DLL_API EbmlElement {
 
     std::uint64_t Size;        ///< the size of the data to write
     std::uint64_t DefaultSize; ///< Minimum data size to fill on rendering (0 = optimal)
-    unsigned int SizeLength{0}; /// the minimum size on which the size will be written (0 = optimal)
-    bool bSizeIsFinite{true};
     std::uint64_t ElementPosition{0};
     std::uint64_t SizePosition{0};
+    unsigned int SizeLength{0}; /// the minimum size on which the size will be written (0 = optimal)
+    bool bSizeIsFinite{true};
     bool bValueIsSet;
 };
 

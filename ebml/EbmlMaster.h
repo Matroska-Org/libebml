@@ -142,8 +142,8 @@ class EBML_DLL_API EbmlMaster : public EbmlElement {
     private:
     std::vector<EbmlElement *> ElementList;
 
-    bool      bChecksumUsed = bChecksumUsedByDefault;
     EbmlCrc32 Checksum;
+    bool      bChecksumUsed = bChecksumUsedByDefault;
 
   private:
     /*!

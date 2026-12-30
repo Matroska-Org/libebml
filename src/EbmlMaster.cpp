@@ -26,8 +26,8 @@ EbmlMaster::EbmlMaster(const EbmlCallbacksMaster & classInfo, bool bSizeIsknown)
 
 EbmlMaster::EbmlMaster(const EbmlMaster & ElementToClone)
  :EbmlElement(ElementToClone)
- ,bChecksumUsed(ElementToClone.bChecksumUsed)
  ,Checksum(ElementToClone.Checksum)
+ ,bChecksumUsed(ElementToClone.bChecksumUsed)
 {
   SetSizeInfinite(!IsFiniteSize());
   ElementList.reserve(ElementToClone.ListSize());

@@ -74,7 +74,6 @@ public:
   bool IsOk() const { return mOk; }
   const std::string &GetLastErrorStr() const { return mLastErrorStr; }
 protected:
-  bool mOk;
   std::string mLastErrorStr;
 
   std::vector<binary> dataBuffer;
@@ -90,6 +89,7 @@ protected:
     Size of the memory malloc()/realloc()
   */
   std::uint64_t dataBufferMemorySize;
+  bool mOk;
 };
 
 } // namespace libebml
