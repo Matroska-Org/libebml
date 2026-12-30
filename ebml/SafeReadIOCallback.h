@@ -18,10 +18,13 @@ namespace libebml {
 
 class EBML_DLL_API SafeReadIOCallback {
 public:
-  class EBML_DLL_API EndOfStreamX : public std::exception {
+  class EndOfStreamX : public std::exception {
   public:
     std::size_t mMissingBytes;
-    explicit EndOfStreamX(std::size_t MissingBytes);
+    explicit EndOfStreamX(std::size_t MissingBytes)
+      : mMissingBytes(MissingBytes)
+    {
+    }
   };
 
 private:

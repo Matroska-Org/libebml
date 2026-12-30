@@ -14,11 +14,6 @@
 
 namespace libebml {
 
-SafeReadIOCallback::EndOfStreamX::EndOfStreamX(std::size_t MissingBytes)
-  : mMissingBytes(MissingBytes)
-{
-}
-
 // ----------------------------------------------------------------------
 
 SafeReadIOCallback::SafeReadIOCallback(std::unique_ptr<IOCallback> IO) {
