@@ -2,6 +2,7 @@
 #include <ebml/EbmlString.h>
 #include <ebml/EbmlUInteger.h>
 #include <ebml/EbmlUnicodeString.h>
+#include <ebml/EbmlFloat.h>
 #include <ebml/EbmlHead.h>
 
 using namespace libebml;
@@ -37,6 +38,11 @@ DECLARE_xxx_UINTEGER(UIntWithoutDefault,)
     EBML_CONCRETE_CLASS(UIntWithoutDefault)
 };
 DEFINE_xxx_UINTEGER(UIntWithoutDefault, 0x312345, EbmlHead, "UIntWithoutDefault", AllVersions, GetEbmlGlobal_Context)
+
+DECLARE_xxx_FLOAT_DEF(FloatWithDefault,)
+    EBML_CONCRETE_CLASS(FloatWithDefault)
+};
+DEFINE_xxx_FLOAT_DEF(FloatWithDefault, 0x371234, EbmlHead, "FloatWithDefault", AllVersions, GetEbmlGlobal_Context, 1.5)
 
 int main(void)
 {
@@ -143,6 +149,13 @@ int main(void)
         return 1;
 
     if (genericnodef.IsDefaultValue())
+        return 1;
+
+    FloatWithDefault float1;
+    if (!float1.ElementSpec().HasDefault())
+        return 1;
+
+    if (!float1.ValidateSize())
         return 1;
 
     [[maybe_unused]] const EbmlSemanticContext &ctx = EBML_CLASS_CONTEXT(EbmlHead);
