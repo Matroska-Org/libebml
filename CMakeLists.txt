@@ -216,6 +216,10 @@ if (BUILD_TESTING)
   target_link_libraries(test_versioning PUBLIC ebml)
   add_test(NAME test_versioning COMMAND test_versioning)
 
+  add_executable(test_mem_io_boundary test/test_mem_io_boundary.cxx)
+  target_link_libraries(test_mem_io_boundary PUBLIC ebml)
+  add_test(NAME test_mem_io_boundary COMMAND test_mem_io_boundary)
+
 endif(BUILD_TESTING)
 
 
