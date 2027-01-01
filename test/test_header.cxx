@@ -6,6 +6,20 @@
 #include <ebml/EbmlStream.h>
 #include <ebml/MemIOCallback.h>
 
+class EOFMarkerIOCallback : public libebml::MemIOCallback {
+public:
+    std::size_t read(void *buffer, std::size_t size) override
+    {
+        if (getFilePointer() >= GetDataBufferSize()) {
+            // A caller must ignore buffer contents when read() returns zero.
+            if (buffer != nullptr && size != 0)
+                *static_cast<unsigned char *>(buffer) = 0xaa;
+            return 0;
+        }
+        return MemIOCallback::read(buffer, size);
+    }
+};
+
 int main(int /*argc*/, char** /*argv*/)
 {
     ///// Writing test
@@ -63,6 +77,19 @@ int main(int /*argc*/, char** /*argv*/)
     auto & ReadMaxLength = libebml::GetChild<const libebml::EMaxSizeLength>(ReadHead);
     if (static_cast<std::uint64_t>(ReadMaxLength) != 7)
         return 1;
+
+    // The file ends immediately after its EBML header ID, before the size.
+    EOFMarkerIOCallback truncated;
+    const unsigned char id[] = {0x1a, 0x45, 0xdf, 0xa3};
+    if (truncated.write(id, sizeof(id)) != sizeof(id))
+        return 1;
+    truncated.setFilePointer(0);
+    libebml::EbmlStream truncated_stream(truncated);
+    auto *unexpected = truncated_stream.FindNextID(EBML_INFO(libebml::EbmlHead), 0xFFFFFFFFL);
+    if (unexpected != nullptr) {
+        delete unexpected;
+        return 1;
+    }
 
     return 0;
 }

@@ -176,7 +176,9 @@ EbmlElement * EbmlElement::FindNextID(IOCallback & DataStream, const EbmlCallbac
         // Size is larger than 8 bytes
         return nullptr;
 
-      DataStream.read(&PossibleSize.at(PossibleSizeLength++), 1);
+      if (DataStream.read(&PossibleSize.at(PossibleSizeLength), 1) != 1)
+        return nullptr;
+      ++PossibleSizeLength;
       _SizeLength = PossibleSizeLength;
       SizeFound =
           ReadCodedSizeValue(PossibleSize.data(), _SizeLength, SizeUnknown);
